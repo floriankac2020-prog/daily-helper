@@ -2,13 +2,18 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="wordmark" href="{{ routes.root_url }}">alltag<span>.</span><br>besser<span>.</span></a>
-    <nav class="main-nav" aria-label="{{ 'header.navigation' | t }}">
+    {% capture navigation_links %}
       <a class="nav-home" href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{{ 'header.home' | t }}</a>
       <a href="{{ collections['alle-e-books'].url }}"{% if collection.handle == 'alle-e-books' and template.suffix != 'bundles' %} aria-current="page"{% endif %}>{{ 'header.books' | t }}</a>
       {% if collections['alltag-personlichkeit'].id != blank %}<a href="{{ collections['alltag-personlichkeit'].url }}"{% if collection.handle == 'alltag-personlichkeit' %} aria-current="page"{% endif %}>{{ 'home.everyday_title' | t }}</a>{% endif %}
       {% if collections['liebe-beziehungen'].id != blank %}<a href="{{ collections['liebe-beziehungen'].url }}"{% if collection.handle == 'liebe-beziehungen' %} aria-current="page"{% endif %}>{{ 'header.relationships' | t }}</a>{% endif %}
       {% if all_products['bundle-komplett'].id != blank %}<a class="nav-bundles" href="{{ collections['alle-e-books'].url }}?view=bundles"{% if template.suffix == 'bundles' %} aria-current="page"{% endif %}>{{ 'header.bundles' | t }}</a>{% endif %}
-    </nav>
+    {% endcapture %}
+    <nav class="main-nav" aria-label="{{ 'header.navigation' | t }}">{{ navigation_links }}</nav>
+    <details class="mobile-menu">
+      <summary aria-label="{{ 'header.navigation' | t }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <nav class="mobile-menu-links" aria-label="{{ 'header.navigation' | t }}">{{ navigation_links }}</nav>
+    </details>
     <button class="cart-link" type="button" data-cart-open aria-haspopup="dialog" aria-controls="CartDrawer" aria-label="{{ 'header.cart' | t }} ({{ cart.item_count }})"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span data-cart-count>{{ cart.item_count }}</span></button>
   </div>
 </header>

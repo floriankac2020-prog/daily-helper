@@ -16,6 +16,7 @@
     {{ 'neo.css' | asset_url | stylesheet_tag }}
     {% if request.page_type == 'collection' %}{{ 'catalog-neo.css' | asset_url | stylesheet_tag }}{% endif %}
     {{ 'motion.css' | asset_url | stylesheet_tag }}
+    {{ 'mobile.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'welcome.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>
