@@ -1,0 +1,89 @@
+{% assign is_bundle = false %}
+{% if product.handle contains 'bundle-' %}{% assign is_bundle = true %}{% endif %}
+{% assign variant = product.selected_or_first_available_variant %}
+{% assign key = 'titles.' | append: product.handle %}
+{% assign related_handles = 'nach-der-trennung,dating-ohne-spielchen,wieder-naherkommen,selbstwert-beim-dating,nahe-ohne-dich-zu-verlieren,bundle-beziehungen,bundle-dating-selbstwert,bundle-neustart-nach-trennung,bundle-nahe-beziehung,bundle-dating-neustart-selbstwert' | split: ',' %}
+{% assign is_relationship = false %}
+{% if related_handles contains product.handle %}{% assign is_relationship = true %}{% endif %}
+<section class="wrap product-hero">
+  <div class="breadcrumb"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span>{% if is_relationship %}<a href="{{ collections['liebe-beziehungen'].url }}">{{ 'header.relationships' | t }}</a>{% else %}<a href="{{ collections['alle-e-books'].url }}{% if is_bundle %}#bundles{% endif %}">{% if is_bundle %}{{ 'header.bundles' | t }}{% else %}{{ 'header.books' | t }}{% endif %}</a>{% endif %}</div>
+  <div class="product-layout{% if product.handle == "schluss-mit-aufschieben" %} product-layout-ad-book{% endif %}">
+    <div class="product-visual">
+      <div class="book-stage">{% render 'cover', item: product, eager: true %}</div>
+      <div class="visual-caption"><span>{{ 'product.digital' | t }}</span><span>{{ 'product.german' | t }}</span></div>
+    </div>
+    <div class="product-info">
+      <span class="eyebrow">{% if is_bundle %}{{ 'product.bundle_kicker' | t }}{% else %}{{ 'product.guide' | t }}{% endif %}</span>
+      <h1>{{ product.title | escape }}</h1>
+      {% assign hook_key = key | append: '.hook' %}<p class="lead">{{ hook_key | t }}</p>
+      {% unless is_bundle %}{% if product.handle == "schluss-mit-aufschieben" %}<p class="product-spec">{{ "titles.schluss-mit-aufschieben.spec" | t }} · <a href="#buchvorschau">{{ "titles.schluss-mit-aufschieben.look_inside" | t }}</a></p>{% else %}<p class="product-spec">{{ "product.spec" | t }}</p>{% endif %}{% endunless %}
+      <div class="price-line"><strong>{{ variant.price | money }}</strong>{% if variant.compare_at_price > variant.price %}<s class="compare-price">{{ variant.compare_at_price | money }}</s>{% endif %}<span>{{ 'product.price_note' | t }}</span></div>
+      {% form 'product', product, class: 'buy-form', id: 'PrimaryBuy' %}
+        {% if product.has_only_default_variant %}<input type="hidden" name="id" value="{{ variant.id }}">{% else %}<label for="Variant-{{ section.id }}">{{ 'product.variant' | t }}</label><select id="Variant-{{ section.id }}" name="id">{% for v in product.variants %}<option value="{{ v.id }}" {% if v==variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }} · {{ v.price | money }}</option>{% endfor %}</select>{% endif %}
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="button full" {% unless variant.available %}disabled{% endunless %}>{% if variant.available %}{{ 'product.add' | t }}{% else %}{{ 'product.unavailable' | t }}{% endif %}<span aria-hidden="true">→</span></button>
+        {% if variant.available %}{{ form | payment_button }}{% endif %}
+      {% endform %}
+      <p class="purchase-delivery">{{ 'conversion.delivery' | t }}</p>
+      {% render 'bundle-for', item: product %}
+      <div class="product-trust"><span>✓ {{ 'trust.download' | t }}</span><span>✓ {{ 'trust.onetime' | t }}</span><span>✓ {{ 'product.pdf' | t }}</span></div>
+      <div class="product-accordions">
+        <details class="product-disclosure">
+          <summary>{{ section.settings.description_label | escape }}<span aria-hidden="true"></span></summary>
+          <div class="product-description">{{ product.description }}</div>
+        </details>
+        {% unless is_relationship %}<details class="product-disclosure">
+          <summary>{{ section.settings.research_label | escape }}<span aria-hidden="true"></span></summary>
+          <div class="product-description research-copy">{{ section.settings.research_copy }}</div>
+        </details>{% endunless %}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trust-band"><div class="wrap"><div><span class="eyebrow">{{ 'product.why_kicker' | t }}</span><h2>{{ 'product.why_heading' | t }}</h2></div><div class="trust-reasons"><div><strong>{{ 'product.reason1_title' | t }}</strong><p>{{ 'product.reason1' | t }}</p></div><div><strong>{{ 'product.reason2_title' | t }}</strong><p>{{ 'product.reason2' | t }}</p></div><div><strong>{{ 'product.reason3_title' | t }}</strong><p>{{ 'product.reason3' | t }}</p></div></div></div></section>
+{% unless is_bundle %}
+<section class="wrap preview-section" id="buchvorschau">
+  <div class="section-heading"><div><span class="eyebrow">{{ 'product.preview_kicker' | t }}</span><h2>{{ 'product.preview_heading' | t }}</h2></div><p>{{ 'product.preview_intro' | t }}</p></div>
+  <div class="preview-grid">
+    {% assign asset = 'toc-' | append: product.handle | append: '.webp' %}<figure><img src="{{ asset | asset_url }}" width="700" height="990" loading="lazy" alt="{{ 'product.toc' | t }}"><figcaption>{{ 'product.toc' | t }}</figcaption></figure>
+    {% assign asset = 'inside-' | append: product.handle | append: '.webp' %}<figure><img src="{{ asset | asset_url }}" width="700" height="990" loading="lazy" alt="{{ 'product.sample' | t }}"><figcaption>{{ 'product.sample' | t }}</figcaption></figure>
+    {% assign asset = 'worksheet-' | append: product.handle | append: '.webp' %}<figure><img src="{{ asset | asset_url }}" width="700" height="990" loading="lazy" alt="{{ 'product.worksheet' | t }}"><figcaption>{{ 'product.worksheet' | t }}</figcaption></figure>
+  </div>
+</section>
+{% else %}
+<section class="wrap catalog">
+  <div class="section-heading"><div><span class="eyebrow">{{ 'product.bundle_kicker' | t }}</span><h2>{{ 'product.included' | t }}</h2></div></div>
+  {% case product.handle %}{% when 'bundle-fokus' %}{% assign contents='schluss-mit-aufschieben,fokus-statt-scrollen' %}{% when 'bundle-feierabend' %}{% assign contents='ruhe-im-kopf,nein-sagen-ohne-schlechtes-gewissen' %}{% when 'bundle-neustart' %}{% assign contents='schluss-mit-aufschieben,fokus-statt-scrollen,kleine-schritte' %}{% when 'bundle-komplett' %}{% assign contents='ruhe-im-kopf,schluss-mit-aufschieben,fokus-statt-scrollen,nein-sagen-ohne-schlechtes-gewissen,kleine-schritte' %}{% when 'bundle-beziehungen' %}{% assign contents='nach-der-trennung,dating-ohne-spielchen,wieder-naherkommen,selbstwert-beim-dating,nahe-ohne-dich-zu-verlieren' %}{% when 'bundle-dating-selbstwert' %}{% assign contents='dating-ohne-spielchen,selbstwert-beim-dating' %}{% when 'bundle-neustart-nach-trennung' %}{% assign contents='nach-der-trennung,selbstwert-beim-dating' %}{% when 'bundle-nahe-beziehung' %}{% assign contents='wieder-naherkommen,nahe-ohne-dich-zu-verlieren' %}{% when 'bundle-dating-neustart-selbstwert' %}{% assign contents='nach-der-trennung,dating-ohne-spielchen,selbstwert-beim-dating' %}{% endcase %}
+  <div class="product-grid">{% assign members = contents | split: ',' %}{% for h in members %}{% assign item = all_products[h] %}{% if item != blank %}{% render 'product-card', item: item %}{% endif %}{% endfor %}</div>
+</section>
+{% endunless %}
+<section class="wrap product-related">
+  <div class="section-heading"><div><h2>{{ 'product.related_heading' | t }}</h2></div><p>{{ 'product.related_intro' | t }}</p></div>
+  <div class="related-grid">
+    {% if product.handle == 'schluss-mit-aufschieben' %}{% assign suggestions = 'fokus-statt-scrollen,kleine-schritte,ruhe-im-kopf' | split: ',' %}{% elsif is_relationship %}{% assign suggestions = 'dating-ohne-spielchen,selbstwert-beim-dating,wieder-naherkommen,nahe-ohne-dich-zu-verlieren,nach-der-trennung' | split: ',' %}{% else %}{% assign suggestions = 'ruhe-im-kopf,schluss-mit-aufschieben,fokus-statt-scrollen,kleine-schritte,nein-sagen-ohne-schlechtes-gewissen' | split: ',' %}{% endif %}
+    {% assign shown = 0 %}{% for h in suggestions %}{% assign item = all_products[h] %}{% if item.id != blank and item.available and item.id != product.id %}{% render 'product-card', item: item %}{% assign shown = shown | plus: 1 %}{% if shown == 3 %}{% break %}{% endif %}{% endif %}{% endfor %}
+  </div>
+</section>
+<section class="wrap closing-offer"><div><span class="eyebrow">{{ 'product.closing_kicker' | t }}</span><h2>{{ 'product.closing_heading' | t }}</h2><p>{{ 'product.closing_note' | t }}</p></div><div>{% if variant.available and product.has_only_default_variant %}{% form 'product', product, id: 'ClosingBuy' %}<input type="hidden" name="id" value="{{ variant.id }}"><input type="hidden" name="quantity" value="1"><button class="button full" type="submit">{{ variant.price | money }} · {{ 'product.add' | t }} →</button>{% endform %}{% endif %}{% render 'bundle-for', item: product %}</div></section>
+{% render 'faq' %}
+{% if variant.available and product.has_only_default_variant %}
+<div class="mobile-buy"><div><strong>{{ variant.price | money }}</strong>{% if variant.compare_at_price > variant.price %}<s>{{ variant.compare_at_price | money }}</s>{% endif %}<small>{{ 'product.digital' | t }}</small></div>{% form 'product', product, id: 'MobileBuy' %}<input type="hidden" name="id" value="{{ variant.id }}"><input type="hidden" name="quantity" value="1"><button class="button" type="submit">{{ 'product.add_short' | t }} →</button>{% endform %}</div>
+{% endif %}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{"name":"Verkaufsseite","settings":[{"type":"text","id":"description_label","label":"Titel der Produktbeschreibung","default":"Was steckt im Buch?"},{"type":"text","id":"research_label","label":"Titel des Forschungsbereichs","default":"Warum konkrete Planung helfen kann"},{"type":"richtext","id":"research_copy","label":"Forschung und Nachweise","default":"<p><strong>Konkrete Schritte statt bloßer Motivation.</strong> Eine Metaanalyse von 94 Untersuchungen zeigt, dass Wenn-dann-Pläne die Zielerreichung im Durchschnitt unterstützen können. Die Forschung zur Gewohnheitsbildung zeigt außerdem, dass Wiederholung im gleichen Kontext die Ausbildung von Routinen fördern kann.</p><p><a href=\"https://doi.org/10.1016/S0065-2601(06)38002-1\">Gollwitzer &amp; Sheeran (2006)</a> · <a href=\"https://doi.org/10.1002/ejsp.674\">Lally et al. (2010)</a></p><p>Die Studien untersuchten die Methoden, nicht unsere E-Books. Individuelle Ergebnisse können unterschiedlich ausfallen.</p>"}],"presets":[{"name":"Verkaufsseite"}]}
+{% endschema %}
+
+
+{% stylesheet %}
+@media (max-width: 700px) {
+  .product-layout-ad-book { position: relative; }
+  .product-layout-ad-book .product-visual { position: absolute; width: clamp(62px, 18vw, 88px); top: 0; right: 0; }
+  .product-layout-ad-book .book-stage { padding: 0; border: 0; background: transparent; }
+  .product-layout-ad-book .book-stage .cover-image { display: block; height: auto; box-shadow: 2px 3px 8px #263a3820; }
+  .product-layout-ad-book .visual-caption { display: none; }
+  .product-layout-ad-book .product-info { width: 100%; }
+  .product-layout-ad-book .product-info h1 { padding-right: calc(clamp(62px, 18vw, 88px) + 12px); min-height: 2.3em; font-size: clamp(32px, 8vw, 44px); }
+  .product-layout-ad-book .product-spec a { text-decoration: underline; text-underline-offset: .15em; }
+}
+{% endstylesheet %}

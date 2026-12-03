@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ page_title | escape }}{% unless page_title contains shop.name %} | {{ shop.name | escape }}{% endunless %}</title>
+    {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ 'store.css' | asset_url | stylesheet_tag }}
+    {{ 'refinement.css' | asset_url | stylesheet_tag }}
+    {{ 'conversion.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'bundle-strategy.js' | asset_url }}" defer></script>
+    <script src="{{ 'store.js' | asset_url }}" defer></script>
+    <script src="{{ 'navigation.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body{% if request.page_type == 'product' %} class="product-body"{% endif %}>
+    <a class="skip" href="#MainContent">{{ 'general.skip' | t }}</a>
+    {% section 'header' %}
+    <main id="MainContent">{{ content_for_layout }}</main>
+    {% section 'footer' %}
+  </body>
+</html>

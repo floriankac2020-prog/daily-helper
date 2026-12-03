@@ -1,0 +1,19 @@
+{% doc %}
+  Displays a merchant's product image or the included collection cover.
+  @param {product} item - Product resource
+  @param {boolean} [eager] - Load above-the-fold image eagerly
+{% enddoc %}
+{% assign image_handle = item.handle | append: '.webp' %}
+{% if eager %}
+  {% assign loading = 'eager' %}
+  {% assign priority = 'high' %}
+{% else %}
+  {% assign loading = 'lazy' %}
+  {% assign priority = 'auto' %}
+{% endif %}
+{% if item.featured_image %}
+  {{ item.featured_image | image_url: width: 850 | image_tag: loading: loading, fetchpriority: priority, alt: item.title, widths: '300,500,700,850', class: 'cover-image' }}
+{% else %}
+  <img src="{{ image_handle | asset_url }}" class="cover-image" width="640" height="906" loading="{{ loading }}" {% if eager %}fetchpriority="high"{% endif %} alt="{{ item.title | escape }}">
+{% endif %}
+

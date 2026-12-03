@@ -1,0 +1,262 @@
+{
+  "general": {
+    "skip": "Zum Inhalt springen",
+    "details": "Mehr erfahren",
+    "home": "Startseite",
+    "faq": "Fragen & Antworten",
+    "no_products": "Hier sind noch keine Produkte verfügbar.",
+    "search": "Suchen",
+    "not_found": "Diese Seite ist nicht verfügbar."
+  },
+  "header": {
+    "announcement": "Digitale Ratgeber · Sofortiger Download nach dem Kauf",
+    "navigation": "Hauptnavigation",
+    "home": "Homepage",
+    "books": "Alle E-Books",
+    "relationships": "Liebe & Beziehungen",
+    "bundles": "Bundles",
+    "about": "Unsere Methode",
+    "cart": "Warenkorb"
+  },
+  "footer": {
+    "description": "Kleine, alltagstaugliche Schritte für die Dinge, die wirklich zählen.",
+    "discover": "Entdecken",
+    "service": "Kundenservice",
+    "contact": "Kontakt per E-Mail",
+    "legal": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "withdrawal": "Widerruf",
+    "terms": "AGB",
+    "digital": "Digitale Produkte · Kein Versand"
+  },
+  "home": {
+    "hero_eyebrow": "10 RATGEBER · 2 THEMEN",
+    "cta": "Passendes E-Book finden",
+    "microcopy": "Verständliche Kapitel · Übungen am Ende · Einmaliger Kauf",
+    "hero_alt": "Die fünf tatsächlichen Buchcover der Kollektion",
+    "collection": "DIE KOLLEKTION",
+    "books_kicker": "FIND DEIN THEMA",
+    "books_heading": "Was soll leichter werden?",
+    "books_intro": "Jeder Ratgeber konzentriert sich auf ein konkretes Problem – mit verständlichen Methoden und Übungen statt allgemeiner Motivation.",
+    "method_kicker": "VON DER IDEE ZUR UMSETZUNG",
+    "method_heading": "Lesen ist erst der Anfang.",
+    "method_intro": "Unsere Ratgeber verbinden kurze, verständliche Kapitel mit konkreten Übungen. Du entscheidest in deinem eigenen Tempo, welche Veränderung zu deinem Alltag passt.",
+    "inside_alt": "Tatsächliche Innenseite des Ratgebers Ruhe im Kopf",
+    "worksheet_alt": "Tatsächliches Arbeitsblatt aus Ruhe im Kopf",
+    "step1_title": "Verstehen, woran es liegt.",
+    "step1": "Konkrete Situationen helfen, typische Hindernisse einzuordnen.",
+    "step2_title": "Eine kleine Handlung ausprobieren.",
+    "step2": "Praktische Beispiele machen den nächsten Schritt greifbar.",
+    "step3_title": "Eigene Erfahrungen festhalten.",
+    "step3": "Arbeitsblätter und Umsetzungspläne helfen beim Dranbleiben.",
+    "bundle_kicker": "SINNVOLL KOMBINIERT",
+    "topics_heading": "Was beschäftigt dich gerade?",
+    "excerpts_kicker": "EIN BLICK INS BUCH",
+    "topics_intro": "Wähle den Bereich, der gerade zu deinem Leben passt.",
+    "everyday_title": "Alltag & Persönlichkeit",
+    "everyday_count": "5 RATGEBER",
+    "everyday_copy": "Stress, Aufschieben, Fokus, Grenzen und Routinen.",
+    "relationship_title": "Liebe & Beziehungen",
+    "relationship_count": "5 RATGEBER",
+    "relationship_copy": "Trennung verarbeiten, ehrlich daten, Selbstwert stärken und Nähe gestalten.",
+    "topic_cta": "Thema entdecken",
+    "bundle_choice": "Mehr zusammen, weniger bezahlen.",
+    "bundle_intro_short": "Entdecke die vollständigen Kollektionen und spare gegenüber den Einzelkäufen.",
+    "bundle_cta": "Paket entdecken",
+    "relationship_bundle_heading": "Fünf Ratgeber. Eine Kollektion.",
+    "relationship_bundle_copy": "Die vollständige Kollektion für Trennung, Dating, Selbstwert und Beziehung.",
+    "bundle_heading": "Gemeinsam noch nützlicher.",
+    "bundle_intro": "Die Themen greifen ineinander. Wähle eine Kollektion, die zu deinem Ziel passt – alle enthaltenen Ratgeber sind eigenständige PDFs."
+  },
+  "catalog": {
+    "intro": "10 Ratgeber für konkrete Herausforderungen. Wähle dein Thema und finde das passende Buch.",
+    "categories": "E-Book-Kategorien",
+    "view_all": "Alle 10 E-Books ansehen",
+    "view_category": "Kategorie ansehen",
+    "view_bundles": "Alle Bundles ansehen",
+    "bundles": "Spare mit einem Bundle",
+    "package_count": "{{ count }} E-Books im Paket"
+  },
+  "trust": {
+    "download": "Sofort als PDF",
+    "practice": "Praktische Arbeitsblätter",
+    "onetime": "Kein Abo"
+  },
+  "product": {
+    "digital": "Digitaler Download",
+    "german": "Deutschsprachig",
+    "guide": "DER ALLTAG-RATGEBER",
+    "bundle_kicker": "PASSENDE KOLLEKTION",
+    "price_note": "Endpreis · Kein Versand",
+    "variant": "Auswahl",
+    "add": "In den Warenkorb",
+    "add_short": "In den Warenkorb",
+    "unavailable": "Derzeit nicht verfügbar",
+    "pdf": "Auf Handy, Tablet & PC",
+    "bundle_instead": "Bundle ansehen statt Einzelkauf",
+    "bundle_saving": "{{ amount }} günstiger als Einzelkäufe",
+    "related_heading": "Was könnte dir noch helfen?",
+    "related_intro": "Weitere Ratgeber, die deine Auswahl sinnvoll ergänzen.",
+    "why_kicker": "SO IST DAS BUCH AUFGEBAUT",
+    "why_heading": "Konkrete Hilfe statt leere Versprechen.",
+    "reason1_title": "Verständlich geschrieben",
+    "reason1": "Kurze Kapitel, klare Sprache und realistische Alltagssituationen.",
+    "reason2_title": "Direkt ausprobieren",
+    "reason2": "Kleine Schritte und Arbeitsblätter zum eigenen Ausfüllen.",
+    "reason3_title": "In deinem Tempo",
+    "reason3": "Kein Erfolgsversprechen, sondern nachvollziehbare Methoden.",
+    "preview_kicker": "ECHTER EINBLICK",
+    "preview_heading": "Schau ins Buch.",
+    "preview_intro": "Das sind tatsächliche Seiten aus dem Ratgeber. So weißt du genau, was dich nach dem Kauf erwartet.",
+    "toc": "Inhaltsverzeichnis",
+    "sample": "Leseprobe",
+    "worksheet": "Arbeitsblatt",
+    "included": "Diese Ratgeber sind enthalten",
+    "spec": "49 Seiten · 9 Arbeitsblätter am Ende · Schritt für Schritt",
+    "closing_kicker": "DEIN NÄCHSTER SCHRITT",
+    "closing_heading": "Fang mit einer kleinen Veränderung an.",
+    "closing_note": "Wähle den Ratgeber, der gerade zu deinem Alltag passt, oder eine passende Kollektion."
+  },
+  "cart": {
+    "kicker": "DEINE AUSWAHL",
+    "heading": "Warenkorb",
+    "empty": "Dein Warenkorb ist noch leer.",
+    "remove": "Entfernen",
+    "quantity": "Anzahl",
+    "update": "Warenkorb aktualisieren",
+    "upgrade_kicker": "DEIN BUCH + PASSENDE ERGÄNZUNG",
+    "extra": "Zusätzlich",
+    "replace": "Zum Bundle wechseln",
+    "replace_note": "Das bisherige Produkt wird durch das Bundle ersetzt. Kein doppelter Kauf.",
+    "error": "Die Änderung konnte nicht bestätigt werden. Bitte aktualisiere den Warenkorb und prüfe deine Auswahl.",
+    "summary": "Bestellübersicht",
+    "subtotal": "Zwischensumme",
+    "tax_note": "Endpreis gemäß Steuerkonfiguration. Kein Versand bei digitalen Produkten.",
+    "checkout": "Zur Kasse",
+    "delivery": "Nach Zahlung erhältst du deinen Download per E-Mail.",
+    "continue": "Weiter stöbern",
+    "addition": "ERGÄNZT DEINE AUSWAHL",
+    "add_extra": "Ergänzen",
+    "drawer": {
+      "kicker": "Deine Auswahl",
+      "title": "Warenkorb",
+      "close": "Warenkorb schließen",
+      "empty": "Dein Warenkorb ist noch leer.",
+      "continue": "E-Books entdecken",
+      "decrease": "Menge verringern",
+      "increase": "Menge erhöhen",
+      "remove": "Aus dem Warenkorb entfernen",
+      "more_kicker": "Passt dazu",
+      "more_title": "Direkt sinnvoll ergänzen",
+      "offer_tag": "Direkter Download",
+      "add": "Hinzufügen",
+      "total": "Zwischensumme",
+      "delivery": "Sofortiger Download · Kein Versand",
+      "checkout": "Sicher zur Kasse",
+      "cart_page": "Warenkorb ansehen",
+      "added": "Zum Warenkorb hinzugefügt.",
+      "updated": "Warenkorb aktualisiert."
+    }
+  },
+  "contact": {
+    "success": "Danke für deine Nachricht.",
+    "name": "Name",
+    "email": "E-Mail",
+    "message": "Nachricht",
+    "send": "Nachricht senden"
+  },
+  "faq": {
+    "heading": "Noch etwas unklar?",
+    "intro": "Alles Wichtige zum Kauf und zur Nutzung.",
+    "q1": "Wie erhalte ich mein E-Book?",
+    "a1": "Nach erfolgreicher Zahlung erhältst du eine E-Mail mit dem Download. Es wird kein physisches Buch versendet.",
+    "q2": "Welche Geräte kann ich benutzen?",
+    "a2": "Die Bücher werden als PDF geliefert. Du kannst sie mit einem aktuellen PDF-Reader auf Smartphone, Tablet oder Computer lesen.",
+    "q3": "Muss ich ein Abo abschließen?",
+    "a3": "Nein. Du kaufst einmalig die gewählten digitalen Ratgeber.",
+    "q4": "Kann ich die Arbeitsblätter ausdrucken?",
+    "a4": "Ja, die enthaltenen Arbeitsblätter sind für den persönlichen Gebrauch zum Ausdrucken vorgesehen.",
+    "q5": "Ersetzen die Ratgeber eine professionelle Beratung?",
+    "a5": "Nein. Sie enthalten allgemeine Alltagshilfen und Übungen. Bei gesundheitlichen oder anderen ernsthaften Problemen ist eine geeignete fachliche Beratung sinnvoll."
+  },
+  "titles": {
+    "nach-der-trennung": {
+      "hook": "Ein Neustart beginnt mit einem kleinen Schritt."
+    },
+    "dating-ohne-spielchen": {
+      "hook": "Ehrlich kennenlernen, statt dich verstellen zu müssen."
+    },
+    "wieder-naherkommen": {
+      "hook": "Mehr Nähe beginnt mit einem Gespräch, das beide freiwillig führen."
+    },
+    "bundle-beziehungen": {
+      "hook": "Drei Ratgeber für die wichtigsten Phasen deines Liebeslebens."
+    },
+    "selbstwert-beim-dating": {
+      "hook": "Dein Wert entscheidet sich nicht an einem Match oder einer Antwort."
+    },
+    "nahe-ohne-dich-zu-verlieren": {
+      "hook": "Verbunden sein, ohne dich selbst zu übergehen."
+    },
+    "bundle-dating-selbstwert": {
+      "hook": "Ehrlich kennenlernen und dabei bei dir bleiben."
+    },
+    "bundle-neustart-nach-trennung": {
+      "hook": "Für deinen klaren Neustart nach einer Trennung."
+    },
+    "bundle-nahe-beziehung": {
+      "hook": "Mehr Nähe, klare Grenzen und echte Gespräche."
+    },
+    "bundle-dating-neustart-selbstwert": {
+      "hook": "Drei Ratgeber für einen selbstbestimmten Neuanfang."
+    },
+    "ruhe-im-kopf": {
+      "hook": "Feierabend beginnt nicht erst, wenn der Kalender leer ist."
+    },
+    "schluss-mit-aufschieben": {
+      "hook": "Die eine Aufgabe, die du seit Tagen verschiebst? Im Buch findest du einen Einstieg, der nur fünf Minuten dauert.",
+      "spec": "36 Seiten · 5 Arbeitsblätter · PDF zum Download",
+      "look_inside": "Leseprobe ansehen"
+    },
+    "fokus-statt-scrollen": {
+      "hook": "Mehr Aufmerksamkeit für das, was wirklich wichtig ist."
+    },
+    "nein-sagen-ohne-schlechtes-gewissen": {
+      "hook": "Freundlichkeit und klare Grenzen passen zusammen."
+    },
+    "kleine-schritte": {
+      "hook": "Kleine Routinen, die auch an gewöhnlichen Tagen funktionieren."
+    },
+    "bundle-fokus": {
+      "hook": "Wichtige Aufgaben beginnen und konzentriert bleiben."
+    },
+    "bundle-feierabend": {
+      "hook": "Mehr Raum für Erholung und klare persönliche Grenzen."
+    },
+    "bundle-neustart": {
+      "hook": "Ein realistischer Neustart für den eigenen Alltag."
+    },
+    "bundle-komplett": {
+      "hook": "Fünf Ratgeber. Ein durchdachter Begleiter für den Alltag."
+    }
+  },
+  "conversion": {
+    "find": "Finde dein E-Book",
+    "find_kicker": "Ein Problem. Ein erster Schritt.",
+    "find_heading": "Was möchtest du leichter machen?",
+    "find_intro": "Wähle das Thema, das dich gerade beschäftigt. Schau vor dem Kauf ins Buch.",
+    "discover": "Ins Buch schauen",
+    "problems": {
+      "1": "Viel vor. Wieder nichts angefangen.",
+      "2": "Feierabend. Aber nicht im Kopf.",
+      "3": "Ja gesagt. Dich selbst vergessen."
+    },
+    "extra": "Mehr Inhalt für zusätzlich",
+    "books": "E-Books",
+    "included": "Diese Bücher sind enthalten",
+    "choose_bundle": "Bundle wählen",
+    "delivery": "Nach dem Kauf: Download-Link per E-Mail · PDF · Kein Versand",
+    "cart": "{\"upgrade\": \"Passend zu deiner Auswahl\", \"replace\": \"Zum Bundle wechseln\", \"extra\": \"zusätzlich\", \"replaceNote\": \"Ersetzt die enthaltenen Bücher im Warenkorb. Du kaufst sie nicht doppelt.\", \"addNote\": \"Dieses Bundle enthält keine Bücher aus deinem Warenkorb.\", \"error\": \"Das hat gerade nicht funktioniert. Bitte prüfe deinen Warenkorb und versuche es erneut.\", \"detail\": \"Enthaltene Bücher ansehen\", \"saving\": \"günstiger als diese Bücher einzeln\", \"total\": \"Bundle gesamt\", \"less\": \"weniger als deine aktuelle Auswahl\"}"
+  }
+}

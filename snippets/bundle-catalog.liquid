@@ -1,0 +1,14 @@
+{% doc %}
+Serializes available bundle offers and translated cart labels.
+{% enddoc %}
+{% assign handles = 'bundle-fokus,bundle-feierabend,bundle-neustart,bundle-komplett,bundle-dating-selbstwert,bundle-neustart-nach-trennung,bundle-nahe-beziehung,bundle-dating-neustart-selbstwert,bundle-beziehungen' | split: ',' %}
+<script id="CartDrawerOffers" type="application/json">[
+{% assign comma = '' %}
+{% for handle in handles %}
+ {% assign offer = all_products[handle] %}
+ {% if offer.available and offer.has_only_default_variant %}
+ {{ comma }}{"handle":{{ offer.handle | json }},"title":{{ offer.title | json }},"price":{{ offer.selected_or_first_available_variant.price | json }},"variant":{{ offer.selected_or_first_available_variant.id | json }},"url":{{ offer.url | json }},"image":{% if offer.featured_image %}{{ offer.featured_image | image_url: width: 180 | json }}{% else %}null{% endif %}}
+ {% assign comma = ',' %}
+ {% endif %}
+{% endfor %}]</script>
+<script id="ConversionStrings" type="application/json">{{ 'conversion.cart' | t | json }}</script>

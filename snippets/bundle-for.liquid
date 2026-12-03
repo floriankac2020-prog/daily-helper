@@ -1,0 +1,42 @@
+{% doc %}
+  Displays the matching bundle on an individual product detail page.
+  @param {product} item - Current product
+{% enddoc %}
+{% case item.handle %}
+  {% when 'ruhe-im-kopf', 'nein-sagen-ohne-schlechtes-gewissen' %}{% assign recommended = 'bundle-feierabend' %}
+  {% when 'schluss-mit-aufschieben', 'fokus-statt-scrollen' %}{% assign recommended = 'bundle-fokus' %}
+  {% when 'kleine-schritte' %}{% assign recommended = 'bundle-neustart' %}
+  {% when 'bundle-fokus' %}{% assign recommended = 'bundle-neustart' %}
+  {% when 'bundle-feierabend', 'bundle-neustart' %}{% assign recommended = 'bundle-komplett' %}
+  {% when 'nach-der-trennung' %}{% assign recommended = 'bundle-neustart-nach-trennung' %}{% when 'dating-ohne-spielchen', 'selbstwert-beim-dating' %}{% assign recommended = 'bundle-dating-selbstwert' %}{% when 'wieder-naherkommen', 'nahe-ohne-dich-zu-verlieren' %}{% assign recommended = 'bundle-nahe-beziehung' %}
+{% endcase %}
+{% if recommended != blank %}
+  {% assign bundle = all_products[recommended] %}
+  {% if bundle.id != blank and bundle.available and bundle.url != blank %}
+    {% case recommended %}
+      {% when 'bundle-fokus' %}{% assign members = 'schluss-mit-aufschieben,fokus-statt-scrollen' | split: ',' %}
+      {% when 'bundle-feierabend' %}{% assign members = 'ruhe-im-kopf,nein-sagen-ohne-schlechtes-gewissen' | split: ',' %}
+      {% when 'bundle-neustart' %}{% assign members = 'schluss-mit-aufschieben,fokus-statt-scrollen,kleine-schritte' | split: ',' %}
+      {% when 'bundle-komplett' %}{% assign members = 'ruhe-im-kopf,schluss-mit-aufschieben,fokus-statt-scrollen,nein-sagen-ohne-schlechtes-gewissen,kleine-schritte' | split: ',' %}
+      {% when 'bundle-beziehungen' %}{% assign members = 'nach-der-trennung,dating-ohne-spielchen,wieder-naherkommen,selbstwert-beim-dating,nahe-ohne-dich-zu-verlieren' | split: ',' %}{% when 'bundle-dating-selbstwert' %}{% assign members = 'dating-ohne-spielchen,selbstwert-beim-dating' | split: ',' %}{% when 'bundle-neustart-nach-trennung' %}{% assign members = 'nach-der-trennung,selbstwert-beim-dating' | split: ',' %}{% when 'bundle-nahe-beziehung' %}{% assign members = 'wieder-naherkommen,nahe-ohne-dich-zu-verlieren' | split: ',' %}{% when 'bundle-dating-neustart-selbstwert' %}{% assign members = 'nach-der-trennung,dating-ohne-spielchen,selbstwert-beim-dating' | split: ',' %}
+    {% endcase %}
+    {% assign individual_total = 0 %}
+    {% assign members_found = 0 %}
+    {% for h in members %}
+      {% assign member = all_products[h] %}
+      {% if member.id != blank and member.title != blank %}
+        {% assign individual_total = individual_total | plus: member.price %}
+        {% assign members_found = members_found | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+    {% assign saving = individual_total | minus: bundle.price %}
+    {% assign saving_money = saving | money %}
+    <aside class="bundle-offer">
+      {% render 'cover', item: bundle %}
+      <div><span class="eyebrow">{{ 'product.bundle_kicker' | t }}</span><h3>{{ bundle.title | escape }} · {{ bundle.price | money }}</h3>{% if members_found == members.size and saving > 0 %}<p class="bundle-saving">{{ 'product.bundle_saving' | t: amount: saving_money }}</p>{% endif %}{% assign difference = bundle.price | minus: item.price %}
+      {% if difference > 0 %}<p>{{ 'conversion.extra' | t }} <strong>{{ difference | money }}</strong> · {{ members.size }} {{ 'conversion.books' | t }}</p>{% endif %}
+      <details class="bundle-contents"><summary>{{ 'conversion.included' | t }}</summary><ul>{% for h in members %}<li>{{ all_products[h].title | escape }}</li>{% endfor %}</ul></details>
+      {% form 'product', bundle %}<input type="hidden" name="id" value="{{ bundle.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button class="button bundle-direct" type="submit">{{ 'conversion.choose_bundle' | t }} · {{ bundle.price | money }}</button>{% endform %}<a class="text-link" href="{{ bundle.url }}">{{ 'product.bundle_instead' | t }} →</a></div>
+    </aside>
+  {% endif %}
+{% endif %}

@@ -1,0 +1,13 @@
+{% doc %}
+Shows three direct paths from a reader's problem to a relevant guide.
+{% enddoc %}
+<section class="wrap problem-finder" id="finde-dein-buch">
+ <div class="section-heading"><div><span class="eyebrow">{{ 'conversion.find_kicker' | t }}</span><h2>{{ 'conversion.find_heading' | t }}</h2></div><p>{{ 'conversion.find_intro' | t }}</p></div>
+ <div class="problem-options">
+ {% assign handles = 'schluss-mit-aufschieben,ruhe-im-kopf,nein-sagen-ohne-schlechtes-gewissen' | split: ',' %}
+ {% for handle in handles %}{% assign book = all_products[handle] %}{% if book.available %}
+ {% assign label = 'conversion.problems.' | append: forloop.index %}
+ <a class="problem-option" href="{{ book.url }}"><span class="problem-index">0{{ forloop.index }}</span><h3>{{ label | t }}</h3><span class="problem-book">{{ book.title | escape }}</span><span class="problem-bottom"><strong>{{ book.price | money }}</strong><span>{{ 'conversion.discover' | t }} →</span></span></a>
+ {% endif %}{% endfor %}
+ </div>
+</section>

@@ -1,0 +1,28 @@
+<section class="wrap cart-page">
+  <span class="eyebrow">{{ 'cart.kicker' | t }}</span><h1>{{ 'cart.heading' | t }}</h1>
+  {% if cart.item_count == 0 %}
+    <div class="empty-cart"><p>{{ 'cart.empty' | t }}</p><a class="button" href="{{ collections['alle-e-books'].url }}">{{ 'home.cta' | t }} →</a></div>
+  {% else %}
+  <div class="cart-layout">
+    <div>
+      {% form 'cart', cart, class: 'cart-form' %}
+        {% for item in cart.items %}
+          <div class="cart-row">
+            <a href="{{ item.url }}">{% render 'cover', item: item.product %}</a>
+            <div><a class="cart-title" href="{{ item.url }}">{{ item.product.title | escape }}</a><p class="fine">{{ 'product.digital' | t }}</p><a class="remove-link" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></div>
+            <div class="cart-quantity"><label for="Quantity-{{ forloop.index }}">{{ 'cart.quantity' | t }}</label><input type="number" name="updates[]" id="Quantity-{{ forloop.index }}" value="{{ item.quantity }}" min="0" step="1"></div>
+            <strong>{{ item.final_line_price | money }}</strong>
+          </div>
+        {% endfor %}
+        <button class="text-link" type="submit" name="update">{{ 'cart.update' | t }} →</button>
+      {% endform %}
+      <div data-cart-page-offers></div>
+
+    </div>
+    <aside class="order-summary"><h2>{{ 'cart.summary' | t }}</h2><div class="summary-line"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></div><p class="fine">{{ 'cart.tax_note' | t }}</p>{% form 'cart', cart %}<button type="submit" name="checkout" class="button full">{{ 'cart.checkout' | t }} →</button>{% endform %}<p class="fine">{{ 'cart.delivery' | t }}</p><a class="text-link" href="{{ collections['alle-e-books'].url }}">{{ 'cart.continue' | t }} →</a></aside>
+  </div>
+  {% endif %}
+</section>
+{% schema %}
+{"name":"Warenkorb","settings":[]}
+{% endschema %}
