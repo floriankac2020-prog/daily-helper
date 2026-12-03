@@ -6,14 +6,14 @@
   const offerData = JSON.parse(document.getElementById('CartDrawerOffers')?.textContent || '{"alltag":[],"relationships":[]}');
   const strings = JSON.parse(document.getElementById('CartDrawerStrings')?.textContent || '{}');
   const relationshipHandles = new Set(['nach-der-trennung','dating-ohne-spielchen','wieder-naherkommen','selbstwert-beim-dating','nahe-ohne-dich-zu-verlieren','bundle-beziehungen','bundle-dating-selbstwert','bundle-neustart-nach-trennung','bundle-nahe-beziehung','bundle-dating-neustart-selbstwert']);
-  const conversion = JSON.parse(JSON.parse(document.getElementById('ConversionStrings')?.textContent || '"{}"'));
+  const conversion = JSON.parse(document.getElementById('ConversionStrings')?.textContent || '{}');
   let announceFrame;
   let mutating = false;
   let returnFocus;
   let currentOffers = [];
 
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
-  const money = (cents, currency = 'EUR') => new Intl.NumberFormat(document.documentElement.lang || 'de-DE', {style:'currency', currency}).format((Number(cents) || 0) / 100);
+  const money = (cents, currency = 'EUR') => new Intl.NumberFormat('de-DE', {style:'currency', currency}).format((Number(cents) || 0) / 100);
   const productHandle = item => item.handle || (item.url || '').split('/products/')[1]?.split('?')[0] || '';
   const announce = message => {
     if (!status) return;

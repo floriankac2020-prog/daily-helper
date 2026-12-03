@@ -257,6 +257,17 @@
     "included": "Diese Bücher sind enthalten",
     "choose_bundle": "Bundle wählen",
     "delivery": "Nach dem Kauf: Download-Link per E-Mail · PDF · Kein Versand",
-    "cart": "{\"upgrade\": \"Passend zu deiner Auswahl\", \"replace\": \"Zum Bundle wechseln\", \"extra\": \"zusätzlich\", \"replaceNote\": \"Ersetzt die enthaltenen Bücher im Warenkorb. Du kaufst sie nicht doppelt.\", \"addNote\": \"Dieses Bundle enthält keine Bücher aus deinem Warenkorb.\", \"error\": \"Das hat gerade nicht funktioniert. Bitte prüfe deinen Warenkorb und versuche es erneut.\", \"detail\": \"Enthaltene Bücher ansehen\", \"saving\": \"günstiger als diese Bücher einzeln\", \"total\": \"Bundle gesamt\", \"less\": \"weniger als deine aktuelle Auswahl\"}"
+    "cart": {
+      "upgrade": "Passend zu deiner Auswahl",
+      "replace": "Zum Bundle wechseln",
+      "extra": "zusätzlich",
+      "replaceNote": "Ersetzt die enthaltenen Bücher im Warenkorb. Du kaufst sie nicht doppelt.",
+      "addNote": "Dieses Bundle enthält keine Bücher aus deinem Warenkorb.",
+      "error": "Das hat gerade nicht funktioniert. Bitte prüfe deinen Warenkorb und versuche es erneut.",
+      "detail": "Enthaltene Bücher ansehen",
+      "saving": "günstiger als diese Bücher einzeln",
+      "total": "Bundle gesamt",
+      "less": "weniger als deine aktuelle Auswahl"
+    }
   }
 }
