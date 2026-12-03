@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection-main",
+      "settings": {
+        "everyday_collection": "alltag-personlichkeit",
+        "relationship_collection": "liebe-beziehungen",
+        "bundles": [
+          "bundle-fokus",
+          "bundle-feierabend",
+          "bundle-neustart",
+          "bundle-komplett",
+          "bundle-beziehungen",
+          "bundle-dating-selbstwert",
+          "bundle-neustart-nach-trennung",
+          "bundle-nahe-beziehung",
+          "bundle-dating-neustart-selbstwert"
+        ],
+        "bundles_only": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

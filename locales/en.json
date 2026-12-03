@@ -191,7 +191,7 @@
       "hook": "Mehr Nähe beginnt mit einem Gespräch, das beide freiwillig führen."
     },
     "bundle-beziehungen": {
-      "hook": "Drei Ratgeber für die wichtigsten Phasen deines Liebeslebens."
+      "hook": "Fünf Ratgeber für Dating, Selbstwert, Trennung und Beziehung."
     },
     "selbstwert-beim-dating": {
       "hook": "Dein Wert entscheidet sich nicht an einem Match oder einer Antwort."
@@ -298,5 +298,26 @@
     "tab": "Deine 30 %",
     "announcement": "DEIN NEUSTART: 30 % EXTRA · AUTOMATISCH IM WARENKORB",
     "savings": "Deine Ersparnis"
+  },
+  "neo_catalog": {
+    "all_heading": "Ein Buch für das, was dich gerade beschäftigt.",
+    "all_intro": "Weniger Grübeln. Leichter anfangen. Klarer für dich einstehen. Finde deinen Ratgeber – mit konkreten Beispielen und Übungen für deinen Alltag.",
+    "everyday_heading": "Mehr Leichtigkeit für deinen Alltag.",
+    "everyday_intro": "Für volle Köpfe, aufgeschobene Aufgaben und den Wunsch, wieder mehr bei dir zu sein. Fünf Ratgeber. Jeder mit einem klaren Schwerpunkt.",
+    "love_heading": "Mehr bei dir. Näher miteinander.",
+    "love_intro": "Ob Neuanfang, Dating oder Beziehung: Finde Worte für das, was dich beschäftigt – und konkrete Anregungen für deinen nächsten Schritt.",
+    "bundles_heading": "Passt zusammen. Kostet weniger.",
+    "bundles_intro": "Wähle die Bücher, die sich für dich sinnvoll ergänzen. Alle Ratgeber im Paket kommen als eigene PDFs – zum Lesen und Ausprobieren in deinem Tempo.",
+    "see_books": "Bücher ansehen",
+    "see_bundles": "Bundles vergleichen",
+    "all_bundles": "Alle Bundles vergleichen",
+    "bundle_heading": "Zusammen einen Schritt weiter.",
+    "bundle_intro": "Diese Ratgeber ergänzen sich. Vergleiche die Pakete und schau dir an, welche Bücher enthalten sind.",
+    "single_count": "{{ count }} einzelne Ratgeber",
+    "bundle_count": "{{ count }} Pakete zur Auswahl",
+    "hero_caption": "Dein Thema. Dein Tempo. Dein nächster Schritt.",
+    "pdf": "Als PDF für Handy, Tablet & PC",
+    "bundle_note": "Jedes Buch einzeln als PDF · Einmal bezahlen · Kein Abo"
   }
 }
+

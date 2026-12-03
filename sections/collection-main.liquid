@@ -1,0 +1,87 @@
+{% assign everyday = section.settings.everyday_collection | default: collections['alltag-personlichkeit'] %}
+{% assign relationships = section.settings.relationship_collection | default: collections['liebe-beziehungen'] %}
+{% assign bundles_only = section.settings.bundles_only %}
+{% assign is_catalog = false %}
+{% if collection.handle == 'alle-e-books' or collection.handle == everyday.handle or collection.handle == relationships.handle %}{% assign is_catalog = true %}{% endif %}
+{% assign everyday_count = 0 %}{% for item in everyday.products %}{% unless item.handle contains 'bundle-' %}{% assign everyday_count = everyday_count | plus: 1 %}{% endunless %}{% endfor %}
+{% assign relationship_count = 0 %}{% for item in relationships.products %}{% unless item.handle contains 'bundle-' %}{% assign relationship_count = relationship_count | plus: 1 %}{% endunless %}{% endfor %}
+{% assign all_count = everyday_count | plus: relationship_count %}
+{% assign catalog_heading = 'neo_catalog.all_heading' | t %}
+{% assign catalog_intro = 'neo_catalog.all_intro' | t %}
+{% assign hero_books = everyday.products %}
+{% assign tone = 'all' %}
+{% if collection.handle == everyday.handle %}
+ {% assign catalog_heading = 'neo_catalog.everyday_heading' | t %}{% assign catalog_intro = 'neo_catalog.everyday_intro' | t %}{% assign tone = 'everyday' %}
+{% elsif collection.handle == relationships.handle %}
+ {% assign catalog_heading = 'neo_catalog.love_heading' | t %}{% assign catalog_intro = 'neo_catalog.love_intro' | t %}{% assign hero_books = relationships.products %}{% assign tone = 'love' %}
+{% endif %}
+{% if bundles_only %}{% assign catalog_heading = 'neo_catalog.bundles_heading' | t %}{% assign catalog_intro = 'neo_catalog.bundles_intro' | t %}{% assign hero_books = section.settings.bundles %}{% assign tone = 'bundles' %}{% endif %}
+{% if section.settings.heading != blank %}{% assign catalog_heading = section.settings.heading %}{% endif %}
+{% if section.settings.intro != blank %}{% assign catalog_intro = section.settings.intro %}{% endif %}
+{% if section.settings.hero_books != blank %}{% assign hero_books = section.settings.hero_books %}{% endif %}
+{% if is_catalog %}
+<div class="neo-catalog neo-catalog--{{ tone }}">
+ <div class="wrap breadcrumb"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span><span>{% if bundles_only %}{{ 'header.bundles' | t }}{% else %}{{ collection.title | escape }}{% endif %}</span></div>
+ <section class="wrap catalog-hero">
+  <div class="catalog-hero-copy">
+   <span class="catalog-label">{% if bundles_only %}{{ 'header.bundles' | t }}{% else %}{{ collection.title | escape }}{% endif %}</span>
+   <h1>{{ catalog_heading | escape }}</h1><p>{{ catalog_intro | escape }}</p>
+   <a class="button" href="#catalog-list">{% if bundles_only %}{{ 'neo_catalog.see_bundles' | t }}{% else %}{{ 'neo_catalog.see_books' | t }}{% endif %} <span aria-hidden="true">↘</span></a>
+   <div class="catalog-assurances"><span>✓ {{ 'trust.download' | t }}</span><span>✓ {{ 'trust.onetime' | t }}</span></div>
+  </div>
+  <div class="catalog-hero-shelf">
+   <div class="catalog-hero-covers">
+    {% assign shown = 0 %}
+    {% for item in hero_books %}
+     {% assign show_cover = true %}{% unless bundles_only %}{% if item.handle contains 'bundle-' %}{% assign show_cover = false %}{% endif %}{% endunless %}
+     {% if show_cover %}<a href="{{ item.url }}" aria-label="{{ item.title | escape }}">{% render 'cover', item: item, eager: true %}</a>{% assign shown = shown | plus: 1 %}{% if shown == 3 %}{% break %}{% endif %}{% endif %}
+    {% endfor %}
+   </div>
+   <p>{{ 'neo_catalog.hero_caption' | t }}</p>
+  </div>
+ </section>
+ <div class="wrap">
+  <nav class="catalog-switcher" aria-label="{{ 'catalog.categories' | t }}">
+   <a href="{{ collections['alle-e-books'].url }}"{% if collection.handle == 'alle-e-books' and bundles_only == false %} aria-current="page"{% endif %}>{{ 'header.books' | t }} <small>{{ all_count }}</small></a>
+   <a href="{{ everyday.url }}"{% if collection.handle == everyday.handle and bundles_only == false %} aria-current="page"{% endif %}>{{ 'home.everyday_title' | t }} <small>{{ everyday_count }}</small></a>
+   <a href="{{ relationships.url }}"{% if collection.handle == relationships.handle and bundles_only == false %} aria-current="page"{% endif %}>{{ 'header.relationships' | t }} <small>{{ relationship_count }}</small></a>
+   <a href="{{ collections['alle-e-books'].url }}?view=bundles"{% if bundles_only %} aria-current="page"{% endif %}>{{ 'header.bundles' | t }} <span aria-hidden="true">↗</span></a>
+  </nav>
+  <div class="catalog-action"><strong>30 %</strong><div><span>{{ 'neo.announcement' | t }}</span><small>{{ 'neo.terms' | t }}</small></div><button type="button" data-promo-open aria-label="{{ 'neo.action' | t }}">↗</button></div>
+  <div id="catalog-list">
+  {% unless bundles_only %}
+   {% if collection.handle != relationships.handle %}
+    <section class="catalog-category" id="alltag"><div class="catalog-section-heading"><div><span>{{ 'neo_catalog.single_count' | t: count: everyday_count }}</span><h2>{{ 'home.everyday_title' | t }}</h2><p>{{ 'home.everyday_copy' | t }}</p></div>{% if collection.handle != everyday.handle %}<a class="text-link" href="{{ everyday.url }}">{{ 'catalog.view_category' | t }} →</a>{% endif %}</div>
+     <div class="catalog-card-grid">{% for item in everyday.products %}{% unless item.handle contains 'bundle-' %}{% render 'product-card', item: item, compact: true %}{% endunless %}{% endfor %}</div>
+    </section>
+   {% endif %}
+   {% if collection.handle != everyday.handle %}
+    <section class="catalog-category" id="liebe"><div class="catalog-section-heading"><div><span>{{ 'neo_catalog.single_count' | t: count: relationship_count }}</span><h2>{{ 'header.relationships' | t }}</h2><p>{{ 'home.relationship_copy' | t }}</p></div>{% if collection.handle != relationships.handle %}<a class="text-link" href="{{ relationships.url }}">{{ 'catalog.view_category' | t }} →</a>{% endif %}</div>
+     <div class="catalog-card-grid">{% for item in relationships.products %}{% unless item.handle contains 'bundle-' %}{% render 'product-card', item: item, compact: true %}{% endunless %}{% endfor %}</div>
+    </section>
+   {% endif %}
+  {% endunless %}
+  <section class="catalog-category catalog-package-section" id="bundles">
+   <div class="catalog-section-heading"><div><span>{% if bundles_only %}{{ 'neo_catalog.bundle_count' | t: count: section.settings.bundles.size }}{% else %}{{ 'home.bundle_kicker' | t }}{% endif %}</span><h2>{% if bundles_only %}{{ 'catalog.bundles' | t }}{% else %}{{ 'neo_catalog.bundle_heading' | t }}{% endif %}</h2><p>{{ 'neo_catalog.bundle_intro' | t }}</p></div>{% unless bundles_only %}<a class="text-link" href="{{ collections['alle-e-books'].url }}?view=bundles">{{ 'neo_catalog.all_bundles' | t }} →</a>{% endunless %}</div>
+   <div class="catalog-card-grid">
+    {% for item in section.settings.bundles %}
+     {% assign show_bundle = bundles_only %}
+     {% unless bundles_only %}
+      {% if collection.handle == everyday.handle %}{% if item.handle == 'bundle-fokus' or item.handle == 'bundle-feierabend' or item.handle == 'bundle-komplett' %}{% assign show_bundle = true %}{% endif %}
+      {% elsif collection.handle == relationships.handle %}{% if item.handle == 'bundle-dating-selbstwert' or item.handle == 'bundle-nahe-beziehung' or item.handle == 'bundle-beziehungen' %}{% assign show_bundle = true %}{% endif %}
+      {% else %}{% if item.handle == 'bundle-komplett' or item.handle == 'bundle-beziehungen' %}{% assign show_bundle = true %}{% endif %}{% endif %}
+     {% endunless %}
+     {% if show_bundle %}{% render 'product-card', item: item, compact: true %}{% endif %}
+    {% endfor %}
+   </div><p class="catalog-package-note">{{ 'neo_catalog.bundle_note' | t }}</p>
+  </section>
+  </div>
+ </div>
+ {% render 'faq' %}
+</div>
+{% else %}
+<section class="wrap catalog collection-page"><h1>{{ collection.title | escape }}</h1>{% if collection.description != blank %}<div class="lead">{{ collection.description }}</div>{% endif %}{% paginate collection.products by 24 %}<div class="product-grid">{% for item in collection.products %}{% render 'product-card', item: item %}{% else %}<p>{{ 'general.no_products' | t }}</p>{% endfor %}</div>{{ paginate | default_pagination }}{% endpaginate %}</section>
+{% endif %}
+{% schema %}
+{"name":"E-Book-Übersicht","settings":[{"type":"checkbox","id":"bundles_only","label":"Nur Bundles anzeigen","default":false},{"type":"text","id":"heading","label":"Eigene Überschrift (optional)"},{"type":"textarea","id":"intro","label":"Eigene Einleitung (optional)"},{"type":"collection","id":"everyday_collection","label":"Alltag-Kollektion"},{"type":"collection","id":"relationship_collection","label":"Beziehungs-Kollektion"},{"type":"product_list","id":"hero_books","label":"Bücher im Kopfbereich (optional)","limit":3},{"type":"product_list","id":"bundles","label":"Bundle-Auswahl","limit":12}]}
+{% endschema %}

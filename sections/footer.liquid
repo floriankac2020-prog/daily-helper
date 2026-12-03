@@ -1,0 +1,13 @@
+<footer class="footer">
+  <div class="wrap footer-content">
+    <div><a class="wordmark" href="{{ routes.root_url }}">alltag<span>.</span><br>besser<span>.</span></a><p>{{ 'footer.description' | t }}</p></div>
+    <div><h3>{{ 'footer.discover' | t }}</h3><a href="{{ collections['alle-e-books'].url }}">{{ 'header.books' | t }}</a><a href="{{ collections['alltag-personlichkeit'].url }}">{{ 'home.everyday_title' | t }}</a>{% if collections['liebe-beziehungen'].id != blank %}<a href="{{ collections['liebe-beziehungen'].url }}">{{ 'header.relationships' | t }}</a>{% endif %}{% if all_products['bundle-komplett'].id != blank %}<a href="{{ collections['alle-e-books'].url }}?view=bundles">{{ 'header.bundles' | t }}</a>{% endif %}<a href="{{ routes.root_url }}#about">{{ 'header.about' | t }}</a><a href="{{ routes.root_url }}#faq">{{ 'general.faq' | t }}</a></div>
+    <div><h3>{{ 'footer.service' | t }}</h3><a href="{{ pages['kontakt'].url }}">{{ 'footer.contact' | t }}</a>{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</div>
+    <div><h3>{{ 'footer.legal' | t }}</h3><a href="{{ pages['impressum'].url }}">{{ 'footer.imprint' | t }}</a><a href="{{ pages['datenschutz'].url }}">{{ 'footer.privacy' | t }}</a><a href="{{ pages['widerruf'].url }}">{{ 'footer.withdrawal' | t }}</a><a href="{{ pages['agb'].url }}">{{ 'footer.terms' | t }}</a></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span><span>{{ 'footer.digital' | t }}</span></div>
+</footer>
+{% schema %}
+{"name":"Fußzeile","settings":[{"type":"link_list","id":"menu","label":"Service- und Rechtliches Menü","default":"footer"}]}
+{% endschema %}
+
