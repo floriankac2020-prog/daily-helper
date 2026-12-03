@@ -1,0 +1,64 @@
+:root {
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+.site-header { transition: box-shadow 180ms var(--ease-ui); }
+.has-scrolled .site-header { box-shadow: 0 5px 0 #22271f12; }
+.main-nav a::after { height: 2px; transition: transform 180ms var(--ease-ui); }
+.button, .drawer-add, .promo-tab, .cart-link, .ticket-close, .drawer-close {
+  transition: scale 130ms var(--ease-ui), transform 150ms var(--ease-ui), box-shadow 150ms var(--ease-ui), background-color 150ms var(--ease-ui);
+}
+.button:active, .drawer-add:active, .promo-tab:active, .cart-link:active { scale: .97; }
+.drawer-quantity button { transition: scale 120ms var(--ease-ui), background-color 120ms var(--ease-ui); }
+.drawer-quantity button:active, .ticket-close:active, .drawer-close:active { scale: .9; }
+.button > [aria-hidden], .text-link > [aria-hidden], .problem-bottom > span, .spotlight-bottom > span:last-child {
+  display: inline-block;
+  transition: translate 180ms var(--ease-ui);
+}
+.button:hover > [aria-hidden], .text-link:hover > [aria-hidden], .problem-option:hover .problem-bottom > span, .spotlight-book:hover .spotlight-bottom > span:last-child { translate: 3px 0; }
+.product-card-link .tile-image .cover-image, .topic-art img, .editorial-bundle-art .cover-image, .spotlight-art .cover-image {
+  transition: scale 250ms var(--ease-ui), translate 250ms var(--ease-ui);
+}
+.product-card-link:focus-visible, .topic-card:focus-visible, .spotlight-book:focus-visible, .problem-option:focus-visible, .button:focus-visible, .promo-tab:focus-visible {
+  outline: 3px solid #6d4db3;
+  outline-offset: 6px;
+}
+.cart-drawer { transition: opacity 170ms var(--ease-drawer), transform 170ms var(--ease-drawer), display 170ms allow-discrete, overlay 170ms allow-discrete; }
+.cart-drawer[open] { transition-duration: 280ms; }
+.cart-drawer::backdrop { transition: opacity 170ms var(--ease-drawer), display 170ms allow-discrete, overlay 170ms allow-discrete; }
+.cart-drawer[open]::backdrop { transition-duration: 280ms; }
+.cart-drawer-body { transition: opacity 150ms var(--ease-ui); }
+.welcome-ticket {
+  animation: none;
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 170ms var(--ease-ui), translate 170ms var(--ease-ui), display 170ms allow-discrete;
+}
+.welcome-ticket[hidden] { opacity: 0; translate: 0 12px; }
+.welcome-ticket:not([hidden]) { transition-duration: 280ms; }
+@starting-style {
+  .welcome-ticket:not([hidden]) { opacity: 0; translate: 0 16px; }
+}
+.product-disclosure > summary, .faq-list summary { transition: color 130ms var(--ease-ui), background-color 130ms var(--ease-ui); }
+.product-disclosure > summary:hover, .faq-list summary:hover { color: #66518d; }
+.faq-list summary > span { transition: rotate 180ms var(--ease-ui); }
+.faq-list details[open] summary > span { transform: none; rotate: 45deg; }
+@media (hover: hover) and (pointer: fine) {
+  .product-card-link:hover .tile-image .cover-image, .topic-card:hover .topic-art img, .editorial-bundle-art a:hover .cover-image { scale: 1.035; translate: 0 -3px; }
+  .spotlight-book:hover .spotlight-art .cover-image { scale: 1.025; translate: 0 -4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation-duration: 150ms; animation-timing-function: var(--ease-ui); }
+  ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--ease-ui); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after, .cart-drawer::backdrop, ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .button:active, .drawer-add:active, .promo-tab:active, .cart-link:active, .drawer-quantity button:active, .ticket-close:active, .drawer-close:active { scale: 1; }
+  .button:hover > [aria-hidden], .text-link:hover > [aria-hidden], .problem-option:hover .problem-bottom > span, .spotlight-book:hover .spotlight-bottom > span:last-child { translate: 0 0; }
+  .product-card-link:hover .tile-image .cover-image, .topic-card:hover .topic-art img, .editorial-bundle-art a:hover .cover-image, .spotlight-book:hover .spotlight-art .cover-image { scale: 1; translate: 0 0; }
+}
