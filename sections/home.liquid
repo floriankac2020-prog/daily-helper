@@ -10,9 +10,9 @@
   </div>
   {% if spotlight.available %}
   <a class="spotlight-book" href="{{ spotlight.url }}" aria-label="{{ spotlight.title | escape }} · {{ spotlight.price | money | escape }}">
-   <div class="spotlight-top"><span>{{ 'editorial.spotlight' | t }}</span><span class="spotlight-format">PDF</span></div>
+   <span class="neo-sticker">30 %<small>{{ 'neo.extra' | t }}</small></span><div class="spotlight-top"><span>{{ 'editorial.spotlight' | t }}</span><span class="spotlight-format">PDF</span></div>
    <div class="spotlight-art">{% render 'cover', item: spotlight, eager: true %}<span class="spotlight-note">{{ 'editorial.note' | t }}</span></div>
-   <div class="spotlight-caption"><div><h2>{{ spotlight.title | escape }}</h2><p>{{ 'editorial.book_copy' | t }}</p></div><div class="spotlight-bottom"><span class="spotlight-price"><strong>{{ spotlight.price | money }}</strong>{% if spotlight.compare_at_price > spotlight.price %}<s>{{ spotlight.compare_at_price | money }}</s>{% endif %}</span><span>{{ 'editorial.preview' | t }} <span aria-hidden="true">↗</span></span></div></div>
+   <div class="spotlight-caption">{% render 'promo-price', amount: spotlight.price %}<div><h2>{{ spotlight.title | escape }}</h2><p>{{ 'editorial.book_copy' | t }}</p></div><div class="spotlight-bottom"><span class="spotlight-price"><strong>{{ spotlight.price | money }}</strong>{% if spotlight.compare_at_price > spotlight.price %}<s>{{ spotlight.compare_at_price | money }}</s>{% endif %}</span><span>{{ 'editorial.preview' | t }} <span aria-hidden="true">↗</span></span></div></div>
   </a>
   {% endif %}
  </div>

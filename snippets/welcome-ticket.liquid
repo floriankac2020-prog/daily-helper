@@ -1,0 +1,12 @@
+{% doc %}
+Non-modal automatic discount welcome ticket. The actual discount is configured in Shopify.
+{% enddoc %}
+<aside class="welcome-ticket" id="WelcomeTicket" aria-label="{{ 'neo.action' | t }}" hidden>
+ <button class="ticket-close" type="button" data-promo-close aria-label="{{ 'neo.close' | t }}">×</button>
+ <span class="ticket-kicker">{{ 'neo.ticket_kicker' | t }}</span>
+ <div class="ticket-number">−30 %<span aria-hidden="true">↗</span></div>
+ <h2>{{ 'neo.ticket_title' | t }}</h2><p>{{ 'neo.ticket_copy' | t }}</p>
+ <a class="button" href="{{ collections['alle-e-books'].url }}" data-promo-dismiss>{{ 'neo.ticket_cta' | t }} →</a>
+ <small>{{ 'neo.terms' | t }}</small>
+</aside>
+<button class="promo-tab" type="button" data-promo-open aria-controls="WelcomeTicket">{{ 'neo.tab' | t }} <span aria-hidden="true">↗</span></button>

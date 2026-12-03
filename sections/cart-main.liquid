@@ -19,7 +19,7 @@
       <div data-cart-page-offers></div>
 
     </div>
-    <aside class="order-summary"><h2>{{ 'cart.summary' | t }}</h2><div class="summary-line"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></div><p class="fine">{{ 'cart.tax_note' | t }}</p>{% form 'cart', cart %}<button type="submit" name="checkout" class="button full">{{ 'cart.checkout' | t }} →</button>{% endform %}<p class="fine">{{ 'cart.delivery' | t }}</p><a class="text-link" href="{{ collections['alle-e-books'].url }}">{{ 'cart.continue' | t }} →</a></aside>
+    <aside class="order-summary"><h2>{{ 'cart.summary' | t }}</h2>{% if cart.original_total_price > cart.total_price %}<div class="cart-discount"><span>{{ 'neo.savings' | t }}</span><strong>−{{ cart.original_total_price | minus: cart.total_price | money }}</strong></div>{% endif %}<div class="summary-line"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></div><p class="fine">{{ 'cart.tax_note' | t }}</p>{% form 'cart', cart %}<button type="submit" name="checkout" class="button full">{{ 'cart.checkout' | t }} →</button>{% endform %}<p class="fine">{{ 'cart.delivery' | t }}</p><a class="text-link" href="{{ collections['alle-e-books'].url }}">{{ 'cart.continue' | t }} →</a></aside>
   </div>
   {% endif %}
 </section>

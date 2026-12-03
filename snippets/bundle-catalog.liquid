@@ -7,7 +7,7 @@ Serializes available bundle offers and translated cart labels.
 {% for handle in handles %}
  {% assign offer = all_products[handle] %}
  {% if offer.available and offer.variants.size == 1 %}
- {{ comma }}{"handle":{{ offer.handle | json }},"title":{{ offer.title | json }},"price":{{ offer.selected_or_first_available_variant.price | json }},"variant":{{ offer.selected_or_first_available_variant.id | json }},"url":{{ offer.url | json }},"image":{% if offer.featured_image %}{{ offer.featured_image | image_url: width: 180 | json }}{% else %}null{% endif %}}
+ {{ comma }}{"handle":{{ offer.handle | json }},"title":{{ offer.title | json }},"price":{{ offer.selected_or_first_available_variant.price | times: 0.7 | ceil | json }},"variant":{{ offer.selected_or_first_available_variant.id | json }},"url":{{ offer.url | json }},"image":{% if offer.featured_image %}{{ offer.featured_image | image_url: width: 180 | json }}{% else %}null{% endif %}}
  {% assign comma = ',' %}
  {% endif %}
 {% endfor %}]</script>

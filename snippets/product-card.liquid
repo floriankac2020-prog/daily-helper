@@ -1,0 +1,18 @@
+{% doc %}
+  Product tile for a single title or bundle.
+  @param {product} item - Shopify product
+  @param {boolean} [compact] - Use a concise catalog hook
+{% enddoc %}
+{% assign card_variant = item.selected_or_first_available_variant %}
+<article class="product-card">
+  <a class="product-card-link" href="{{ item.url }}">
+    <div class="tile-image">{% render 'cover', item: item %}</div>
+    <div class="tile-content">
+      <div class="tile-title"><span>{{ item.title | escape }}</span><span class="tile-price"><strong>{{ card_variant.price | money }}</strong>{% if card_variant.compare_at_price > card_variant.price %}<s>{{ card_variant.compare_at_price | money }}</s>{% endif %}</span></div>
+      {% render 'promo-price', amount: card_variant.price %}
+      {% assign known_titles = 'ruhe-im-kopf,schluss-mit-aufschieben,fokus-statt-scrollen,nein-sagen-ohne-schlechtes-gewissen,kleine-schritte,dating-ohne-spielchen,nach-der-trennung,wieder-naherkommen,selbstwert-beim-dating,nahe-ohne-dich-zu-verlieren,bundle-fokus,bundle-feierabend,bundle-neustart,bundle-komplett,bundle-beziehungen,bundle-dating-selbstwert,bundle-neustart-nach-trennung,bundle-nahe-beziehung,bundle-dating-neustart-selbstwert' | split: ',' %}
+      {% if compact and known_titles contains item.handle %}{% assign hook_key = 'titles.' | append: item.handle | append: '.hook' %}<p>{{ hook_key | t }}</p>{% else %}<p>{{ item.description | strip_html | truncate: 112 }}</p>{% endif %}
+      <span class="text-link">{{ 'general.details' | t }} <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+</article>

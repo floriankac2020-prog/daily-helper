@@ -36,6 +36,7 @@
       <div><span class="eyebrow">{{ 'product.bundle_kicker' | t }}</span><h3>{{ bundle.title | escape }} · {{ bundle.price | money }}</h3>{% if members_found == members.size and saving > 0 %}<p class="bundle-saving">{{ 'product.bundle_saving' | t: amount: saving_money }}</p>{% endif %}{% assign difference = bundle.price | minus: item.price %}
       {% if difference > 0 %}<p>{{ 'conversion.extra' | t }} <strong>{{ difference | money }}</strong> · {{ members.size }} {{ 'conversion.books' | t }}</p>{% endif %}
       <details class="bundle-contents"><summary>{{ 'conversion.included' | t }}</summary><ul>{% for h in members %}<li>{{ all_products[h].title | escape }}</li>{% endfor %}</ul></details>
+      {% render 'promo-price', amount: bundle.price %}
       {% form 'product', bundle %}<input type="hidden" name="id" value="{{ bundle.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button class="button bundle-direct" type="submit">{{ 'conversion.choose_bundle' | t }} · {{ bundle.price | money }}</button>{% endform %}<a class="text-link" href="{{ bundle.url }}">{{ 'product.bundle_instead' | t }} →</a></div>
     </aside>
   {% endif %}

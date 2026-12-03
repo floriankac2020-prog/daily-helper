@@ -9,3 +9,9 @@ p=plan({items:[line('schluss-mit-aufschieben',2998,2)]},offers);assert(!p.some(x
 p=plan({items:[{...line('schluss-mit-aufschieben'),properties:{gift:'yes'}}]},offers);assert(!p.some(x=>x.upgrade));
 p=plan({items:[line('ruhe-im-kopf')]},offers);assert.equal(p[0].handle,'bundle-feierabend');
 console.log('8 bundle selection, price, overlap and protected-line scenarios passed');
+const campaignOffers=offers.map(o=>({...o,price:Math.ceil(o.price*.7)}));
+p=plan({items:[line('schluss-mit-aufschieben',1050)]},campaignOffers);assert.equal(p[0].handle,'bundle-fokus');assert.equal(p[0].delta,700);
+p=plan({items:[line('bundle-fokus',1750)]},campaignOffers);assert.equal(p[0].handle,'bundle-neustart');assert.equal(p[0].delta,350);
+console.log('2 active 30-percent campaign upgrade scenarios passed');
+
+p=plan({items:[line('schluss-mit-aufschieben',1499)],items_subtotal_price:1499,total_price:1050},campaignOffers);assert.equal(p[0].delta,700);console.log('Order-level discount allocation scenario passed');

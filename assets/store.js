@@ -44,8 +44,10 @@
     }
     const offers = drawerOffers(cart);
     currentOffers = offers;
+    const savings = Math.max(0, cart.original_total_price - cart.total_price);
+    const discountMarkup = savings ? '<div class="cart-discount"><span>' + escapeHtml(strings.savings) + '</span><strong>−' + money(savings,cart.currency) + '</strong></div>' : '';
     const upsell = offers.length ? '<aside class="drawer-upsells"><div class="drawer-upsell-heading"><div><span class="eyebrow">' + escapeHtml(strings.moreKicker || '') + '</span><h3>' + escapeHtml(strings.moreTitle || '') + '</h3></div></div><div class="drawer-offer-grid">' + offers.map(offerMarkup).join('') + '</div></aside>' : '';
-    content.innerHTML = '<div class="drawer-lines">' + cart.items.map(lineMarkup).join('') + '</div>' + upsell + '<footer class="drawer-footer"><div class="drawer-total"><span>' + escapeHtml(strings.total || '') + '</span><strong>' + money(cart.total_price, cart.currency || 'EUR') + '</strong></div><p>' + escapeHtml(strings.delivery || '') + '</p><form action="' + root + 'cart" method="post"><button type="submit" name="checkout" class="button full">' + escapeHtml(strings.checkout || '') + ' <span aria-hidden="true">→</span></button></form><a class="text-link" href="' + root + 'cart">' + escapeHtml(strings.cartPage || '') + ' <span aria-hidden="true">→</span></a></footer>';
+    content.innerHTML = '<div class="drawer-lines">' + cart.items.map(lineMarkup).join('') + '</div>' + upsell + '<footer class="drawer-footer">' + discountMarkup + '<div class="drawer-total"><span>' + escapeHtml(strings.total || '') + '</span><strong>' + money(cart.total_price, cart.currency || 'EUR') + '</strong></div><p>' + escapeHtml(strings.delivery || '') + '</p><form action="' + root + 'cart" method="post"><button type="submit" name="checkout" class="button full">' + escapeHtml(strings.checkout || '') + ' <span aria-hidden="true">→</span></button></form><a class="text-link" href="' + root + 'cart">' + escapeHtml(strings.cartPage || '') + ' <span aria-hidden="true">→</span></a></footer>';
     if (focused && drawer.open) drawer.querySelector('[data-cart-close]')?.focus();
   };
   const openDrawer = async () => {

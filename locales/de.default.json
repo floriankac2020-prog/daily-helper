@@ -283,5 +283,20 @@
     "bundle_copy": "Ein Ratgeber für den ersten Schritt. Einer für weniger digitale Ablenkung. Entdecke beide im Fokus-Bundle.",
     "individual": "Einzeln zusammen:",
     "bundle_cta": "Fokus-Bundle entdecken"
+  },
+  "neo": {
+    "extra": "extra",
+    "with_action": "Mit Aktion",
+    "in_cart": "automatisch im Warenkorb",
+    "action": "30 Prozent Willkommensaktion",
+    "close": "Aktion schließen",
+    "ticket_kicker": "Gut, dass du da bist.",
+    "ticket_title": "Ein kleiner Schubs für deinen Neustart.",
+    "ticket_copy": "30 % extra auf alle E-Books und Bundles. Der Rabatt wird automatisch im Warenkorb abgezogen.",
+    "ticket_cta": "Mein nächster Schritt",
+    "terms": "Auf aktuelle Preise. Kein Code nötig. Nicht mit weiteren Rabattcodes kombinierbar.",
+    "tab": "Deine 30 %",
+    "announcement": "DEIN NEUSTART: 30 % EXTRA · AUTOMATISCH IM WARENKORB",
+    "savings": "Deine Ersparnis"
   }
 }

@@ -9,7 +9,8 @@
    const overlaps = books.some(book => covered.has(book));
    const lines = cart.items.filter(item => coveredBy(item.handle).some(book => books.includes(book)));
    if (overlaps && lines.some(item => item.quantity !== 1 || item.selling_plan_allocation || Object.keys(item.properties || {}).length || !coveredBy(item.handle).every(book => books.includes(book)))) return [];
-   const credit = lines.reduce((sum,item) => sum + item.final_line_price,0);
+   const lineCredit = lines.reduce((sum,item) => sum + item.final_line_price,0);
+   const credit = cart.items_subtotal_price > 0 && cart.total_price < cart.items_subtotal_price ? Math.round(lineCredit * cart.total_price / cart.items_subtotal_price) : lineCredit;
    const delta = offer.price - credit;
    if (!overlaps && delta <= 0) return [];
    if (books.every(book => covered.has(book)) && delta >= 0) return [];

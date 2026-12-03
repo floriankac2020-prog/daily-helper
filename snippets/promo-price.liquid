@@ -1,0 +1,6 @@
+{% doc %}
+Displays the expected price under the active 30 percent automatic campaign.
+@param {number} amount - Current price in cents before automatic discounts
+{% enddoc %}
+{% assign campaign_price = amount | times: 0.7 | ceil %}
+<p class="promo-price"><span>{{ 'neo.with_action' | t }}</span><strong>{{ campaign_price | money }}</strong><small>{{ 'neo.in_cart' | t }}</small></p>

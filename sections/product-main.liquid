@@ -18,6 +18,7 @@
       {% assign hook_key = key | append: '.hook' %}<p class="lead">{{ hook_key | t }}</p>
       {% unless is_bundle %}{% if product.handle == "schluss-mit-aufschieben" %}<p class="product-spec">{{ "titles.schluss-mit-aufschieben.spec" | t }} · <a href="#buchvorschau">{{ "titles.schluss-mit-aufschieben.look_inside" | t }}</a></p>{% else %}<p class="product-spec">{{ "product.spec" | t }}</p>{% endif %}{% endunless %}
       <div class="price-line"><strong>{{ variant.price | money }}</strong>{% if variant.compare_at_price > variant.price %}<s class="compare-price">{{ variant.compare_at_price | money }}</s>{% endif %}<span>{{ 'product.price_note' | t }}</span></div>
+      {% render 'promo-price', amount: variant.price %}
       {% form 'product', product, class: 'buy-form', id: 'PrimaryBuy' %}
         {% if product.has_only_default_variant %}<input type="hidden" name="id" value="{{ variant.id }}">{% else %}<label for="Variant-{{ section.id }}">{{ 'product.variant' | t }}</label><select id="Variant-{{ section.id }}" name="id">{% for v in product.variants %}<option value="{{ v.id }}" {% if v==variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }} · {{ v.price | money }}</option>{% endfor %}</select>{% endif %}
         <input type="hidden" name="quantity" value="1">

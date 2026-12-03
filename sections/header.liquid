@@ -1,4 +1,4 @@
-<div class="announcement">{{ 'header.announcement' | t }}</div>
+<div class="announcement"><button type="button" data-promo-open>{{ 'neo.announcement' | t }} <span aria-hidden="true">↗</span></button></div>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="wordmark" href="{{ routes.root_url }}">alltag<span>.</span><br>besser<span>.</span></a>
@@ -55,7 +55,7 @@
 </dialog>
 
 {% render 'bundle-catalog' %}
-<script id="CartDrawerStrings" type="application/json">{"empty":{{ 'cart.drawer.empty' | t | json }},"continue":{{ 'cart.drawer.continue' | t | json }},"decrease":{{ 'cart.drawer.decrease' | t | json }},"increase":{{ 'cart.drawer.increase' | t | json }},"remove":{{ 'cart.drawer.remove' | t | json }},"moreKicker":{{ 'cart.drawer.more_kicker' | t | json }},"moreTitle":{{ 'cart.drawer.more_title' | t | json }},"offerTag":{{ 'cart.drawer.offer_tag' | t | json }},"add":{{ 'cart.drawer.add' | t | json }},"total":{{ 'cart.drawer.total' | t | json }},"delivery":{{ 'cart.drawer.delivery' | t | json }},"checkout":{{ 'cart.drawer.checkout' | t | json }},"cartPage":{{ 'cart.drawer.cart_page' | t | json }},"added":{{ 'cart.drawer.added' | t | json }},"updated":{{ 'cart.drawer.updated' | t | json }}}</script>
+<script id="CartDrawerStrings" type="application/json">{"savings":{{ 'neo.savings' | t | json }},"empty":{{ 'cart.drawer.empty' | t | json }},"continue":{{ 'cart.drawer.continue' | t | json }},"decrease":{{ 'cart.drawer.decrease' | t | json }},"increase":{{ 'cart.drawer.increase' | t | json }},"remove":{{ 'cart.drawer.remove' | t | json }},"moreKicker":{{ 'cart.drawer.more_kicker' | t | json }},"moreTitle":{{ 'cart.drawer.more_title' | t | json }},"offerTag":{{ 'cart.drawer.offer_tag' | t | json }},"add":{{ 'cart.drawer.add' | t | json }},"total":{{ 'cart.drawer.total' | t | json }},"delivery":{{ 'cart.drawer.delivery' | t | json }},"checkout":{{ 'cart.drawer.checkout' | t | json }},"cartPage":{{ 'cart.drawer.cart_page' | t | json }},"added":{{ 'cart.drawer.added' | t | json }},"updated":{{ 'cart.drawer.updated' | t | json }}}</script>
 {% schema %}
 {"name":"Kopfzeile","settings":[]}
 {% endschema %}
