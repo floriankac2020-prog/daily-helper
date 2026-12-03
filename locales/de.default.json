@@ -51,7 +51,7 @@
     "step3_title": "Eigene Erfahrungen festhalten.",
     "step3": "Arbeitsblätter und Umsetzungspläne helfen beim Dranbleiben.",
     "bundle_kicker": "SINNVOLL KOMBINIERT",
-    "topics_heading": "Was beschäftigt dich gerade?",
+    "topics_heading": "Zwei Themen. Dein nächster Schritt.",
     "excerpts_kicker": "EIN BLICK INS BUCH",
     "topics_intro": "Wähle ein Thema – und starte mit einem konkreten nächsten Schritt.",
     "everyday_title": "Alltag & Persönlichkeit",
@@ -269,5 +269,19 @@
       "total": "Bundle gesamt",
       "less": "weniger als deine aktuelle Auswahl"
     }
+  },
+  "editorial": {
+    "kicker": "E-Books für die Dinge, die dich beschäftigen",
+    "cta": "Finde deinen Ratgeber",
+    "all": "Alle 10 E-Books",
+    "spotlight": "Ein kleiner Anfang für heute",
+    "note": "Nicht alles auf einmal.\nNur den nächsten Schritt.",
+    "book_copy": "Von der großen Aufgabe zum machbaren Anfang.",
+    "preview": "Ins Buch schauen",
+    "bundle_kicker": "Zwei Themen, die zusammengehören",
+    "bundle_heading": "Anfangen.\nUnd bei der Sache bleiben.",
+    "bundle_copy": "Ein Ratgeber für den ersten Schritt. Einer für weniger digitale Ablenkung. Entdecke beide im Fokus-Bundle.",
+    "individual": "Einzeln zusammen:",
+    "bundle_cta": "Fokus-Bundle entdecken"
   }
 }

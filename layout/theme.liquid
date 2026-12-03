@@ -9,6 +9,7 @@
     {{ 'store.css' | asset_url | stylesheet_tag }}
     {{ 'refinement.css' | asset_url | stylesheet_tag }}
     {{ 'conversion.css' | asset_url | stylesheet_tag }}
+    {% if request.page_type == 'index' %}{{ 'editorial-home.css' | asset_url | stylesheet_tag }}{% endif %}
     <script src="{{ 'bundle-strategy.js' | asset_url }}" defer></script>
     <script src="{{ 'store.js' | asset_url }}" defer></script>
     <script src="{{ 'navigation.js' | asset_url }}" defer></script>

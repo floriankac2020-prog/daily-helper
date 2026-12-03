@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "main": {
+      "type": "home",
+      "blocks": {
+        "excerpt_ruhe_im_kopf": {
+          "type": "excerpt",
+          "settings": {
+            "book": "ruhe-im-kopf",
+            "label": "Ruhe im Kopf",
+            "problem": "Du bist müde, aber dein Kopf bleibt laut.",
+            "quote": "Was ist heute tatsächlich zu tun? Was darf bis morgen ungelöst bleiben?",
+            "benefit": "Mit einer klaren Feierabendroutine schaffst du wieder Raum zwischen Arbeit, Gedanken und dir."
+          }
+        },
+        "excerpt_schluss_mit_aufschieben": {
+          "type": "excerpt",
+          "settings": {
+            "book": "schluss-mit-aufschieben",
+            "label": "Schluss mit Aufschieben",
+            "problem": "Du wartest auf Motivation – und verlierst dabei Zeit.",
+            "quote": "Du musst den ganzen Berg noch nicht erklimmen. Du brauchst einen Weg zum nächsten Haltepunkt.",
+            "benefit": "Die Fünf-Minuten-Methode bringt dich aus dem Denken ins Anfangen – ohne Druck und ohne Selbstvorwürfe."
+          }
+        }
+      },
+      "block_order": [
+        "excerpt_ruhe_im_kopf",
+        "excerpt_schluss_mit_aufschieben"
+      ],
+      "settings": {
+        "heading": "Viel im Kopf.\nFang klein an.",
+        "subheading": "Aufgaben bleiben liegen. Gedanken laufen weiter. Unsere E-Books helfen dir, einen konkreten nächsten Schritt zu finden – mit Beispielen und Übungen für deinen Alltag.",
+        "excerpt_heading": "Lies einen Gedanken. Finde deinen Anfang.",
+        "excerpt_intro": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

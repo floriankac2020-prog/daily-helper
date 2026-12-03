@@ -7,7 +7,7 @@ Shows three direct paths from a reader's problem to a relevant guide.
  {% assign handles = 'schluss-mit-aufschieben,ruhe-im-kopf,nein-sagen-ohne-schlechtes-gewissen' | split: ',' %}
  {% for handle in handles %}{% assign book = all_products[handle] %}{% if book.available %}
  {% assign label = 'conversion.problems.' | append: forloop.index %}
- <a class="problem-option" href="{{ book.url }}"><span class="problem-index">0{{ forloop.index }}</span><h3>{{ label | t }}</h3><span class="problem-book">{{ book.title | escape }}</span><span class="problem-bottom"><strong>{{ book.price | money }}</strong><span>{{ 'conversion.discover' | t }} →</span></span></a>
+ <a class="problem-option" href="{{ book.url }}"><span class="problem-index">0{{ forloop.index }}</span><h3>{{ label | t }}</h3><span class="problem-book">{{ book.title | escape }}</span><span class="problem-bottom"><span class="problem-prices"><strong>{{ book.price | money }}</strong>{% if book.compare_at_price > book.price %}<s>{{ book.compare_at_price | money }}</s>{% endif %}</span><span>{{ 'conversion.discover' | t }} →</span></span></a>
  {% endif %}{% endfor %}
  </div>
 </section>
